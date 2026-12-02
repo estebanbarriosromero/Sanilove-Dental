@@ -37,6 +37,14 @@ async function ensureSchema() {
       requested_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       used_at TIMESTAMPTZ
     )`;
+    await query`CREATE TABLE IF NOT EXISTS login_challenges (
+      challenge_id VARCHAR(64) PRIMARY KEY,
+      dni VARCHAR(8) NOT NULL REFERENCES accounts(dni) ON DELETE CASCADE,
+      code_hash TEXT NOT NULL,
+      expires_at TIMESTAMPTZ NOT NULL,
+      attempts INTEGER NOT NULL DEFAULT 0,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )`;
     await query`CREATE TABLE IF NOT EXISTS policies (
       policy_number VARCHAR(8) NOT NULL,
       insurer_id TEXT NOT NULL,
