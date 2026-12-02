@@ -69,7 +69,8 @@ Las traducciones viven en `locales.js` y **no se envía ningún texto de la pág
 
 - Las **contraseñas** se guardan cifradas con *bcrypt*; nunca en texto plano.
 - La **sesión** usa una cookie `HttpOnly` firmada.
-- El **alta** exige un DNI completo (8 cifras y letra de control válida) y cada DNI tiene una única cuenta.
+- El **registro público está deshabilitado**: solo el personal autorizado puede crear nuevas cuentas.
+- El **inicio de sesión requiere 2FA**: después de validar el DNI y la contraseña, se envía un código de 6 dígitos al correo de la cuenta.
 - **Recuperar contraseña**: se introduce el DNI y el email de la cuenta y se recibe un enlace de **un solo uso que caduca a los 30 minutos**. Se limita a una solicitud por minuto y, al cambiar la contraseña, se cierran las sesiones anteriores.
 - Los archivos `.env` **no se suben a Git**.
 
@@ -197,7 +198,6 @@ Abre `locales.js` y añade una línea con el texto en español, en inglés y en 
 
 - Las **citas y los packs** todavía se guardan en el navegador de cada persona; el siguiente paso es llevarlos a la base de datos para que clínica y paciente vean lo mismo desde cualquier dispositivo.
 - **Cobro de cuotas** de los packs con Stripe de extremo a extremo.
-- **Verificación en dos pasos** al iniciar sesión.
 - Sustituir los **datos de ejemplo** (direcciones, horarios y póliza de prueba `12345678`) por los reales de cada clínica.
 
 ---
